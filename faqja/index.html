@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jummy Shakovicë</title>
+<meta name="theme-color" content="#ffe8e8">
+<meta name="claude:search" content="Faqe porosie për Jummy në Shakovicë, Podujevë, në stil aplikacioni ushqimi: kërkim, kategori me ikona, baner ofertash i kuq, zgjedhje e shpejtë në rrathë, lista ofertash, meny me kartela dhe shportë që e dërgon porosinë në WhatsApp. Rozë e lehtë me të kuqe, tituj serif. Food ordering app style restaurant menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--yel:#ffc12e;--yel2:#fff3d6;--brown:#3a1d00;--red:#e60012;--red2:#c4000f;--pink:#ffe8e8;--pink2:#fff4f4;--ink:#1d1416;--mute:#8a7c7e;--line:#f3e3e4;--card:#fff;
+--sh:0 4px 18px #e6001212,0 1px 3px #0000000a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font:15px/1.45 Poppins,system-ui,sans-serif;background:linear-gradient(180deg,var(--pink) 0,#fff 520px) no-repeat,#fff;overflow-x:clip}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:12px}
+svg{width:20px;height:20px;flex:none}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.serif{font-family:'Playfair Display',Georgia,serif}
+
+/* header */
+.hd{display:flex;align-items:center;gap:12px;padding-top:max(16px,env(safe-area-inset-top,0px))}
+.hd img{width:42px;height:42px;border-radius:12px;box-shadow:var(--sh)}
+.hd b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#0f8a43;font-weight:500}
+.st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.off{color:var(--red)}
+.rb{margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--sh);color:var(--ink)}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:22px 0 0;letter-spacing:-.2px}
+h1 span{color:var(--red);display:block}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+
+/* search */
+.srch{display:flex;gap:10px;margin-top:18px}
+.srch label{flex:1;position:relative}
+.srch label svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--mute)}
+.srch input{width:100%;height:52px;border-radius:999px;border:1.5px solid transparent;background:#fff;padding:0 18px 0 46px;font-size:16px;box-shadow:var(--sh)}
+.srch input:focus{outline:0;border-color:var(--red)}
+.srch .rb{margin:0;width:52px;height:52px}
+
+/* chips */
+.chips{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:18px 2px 6px;margin-inline:-2px}
+.chips::-webkit-scrollbar,.rail::-webkit-scrollbar,.circles::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 16px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;box-shadow:var(--sh);white-space:nowrap}
+.chip img{width:30px;height:30px;object-fit:contain}
+.chip.all{padding-right:16px}
+.chip[aria-pressed=true]{background:var(--red);color:#fff}
+
+/* banners */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:14px}
+@media(min-width:760px){.rail{grid-auto-columns:calc(50% - 7px)}}
+.ban{scroll-snap-align:start;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(120deg,#d1000f 0%,#ff3a3a 70%,#ff6b5e 100%);color:#fff;min-height:178px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:18px 0 18px 20px;text-align:left}
+.ban::before{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:#ffc12e2e}
+.ban .tg{display:inline-block;background:var(--yel);color:var(--brown);border-radius:999px;padding:3px 12px;font-size:11px;font-weight:600;letter-spacing:.4px}
+.ban h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(23px,3vw,28px);font-weight:700;line-height:1.1;margin:10px 0 4px}
+.ban p{font-size:13px;opacity:.92}
+.ban .go{display:inline-flex;margin-top:12px;background:var(--yel);color:var(--brown);font-weight:600;font-size:13px;border-radius:999px;padding:8px 16px}
+.ban img{position:relative;width:118%;max-width:none;margin-left:-8%;filter:drop-shadow(0 14px 16px #0005);transform:rotate(-4deg)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#f1c9cb;transition:width .2s}
+.dots i.on{width:20px;background:var(--yel)}
+
+/* section head */
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 14px}
+.sh h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700}
+.sh a,.sh button{font-size:13px;color:var(--mute);font-weight:500}
+
+/* poster offers */
+.posters{display:grid;grid-auto-flow:column;grid-auto-columns:min(64%,230px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 10px;margin-inline:-2px}
+.posters::-webkit-scrollbar{display:none}
+.pst{scroll-snap-align:start;background:#fff;border-radius:22px;box-shadow:var(--sh);overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.pst img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pst .ft{display:flex;align-items:center;gap:10px;padding:10px 12px 12px}
+.pst b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:15px;line-height:1.2}
+.pst .pr{display:block;margin-top:2px}
+.pst .add{margin-left:auto}
+.new{display:inline-block;background:var(--yel);color:var(--brown);font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 8px;margin-bottom:3px;letter-spacing:.3px}
+.big.poster{height:min(440px,52vh);padding:0;background:var(--pink2);overflow:hidden}
+.big.poster img{object-fit:contain;filter:none}
+
+/* circles */
+.circles{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
+.cir{flex:none;width:78px;text-align:center}
+.cir .ring{width:74px;height:74px;margin:0 auto;border-radius:50%;background:#fff;box-shadow:var(--sh);border:2px solid #fff;outline:2.5px solid var(--yel);display:grid;place-items:center;overflow:hidden}
+.cir .ring img{width:84%;height:84%;object-fit:contain}
+.cir b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:13px;font-weight:700;margin-top:8px;line-height:1.2}
+.cir small{color:var(--mute);font-size:12px}
+
+/* deals list */
+.deals{display:grid;gap:12px}
+@media(min-width:760px){.deals{grid-template-columns:1fr 1fr}}
+.deal{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:10px;box-shadow:var(--sh);text-align:left;width:100%}
+.deal .im{width:86px;height:76px;border-radius:14px;background:var(--pink2);display:grid;place-items:center}
+.deal .im img{width:90%;height:90%;object-fit:contain}
+.deal b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:700;line-height:1.2}
+.deal small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3;margin-top:2px}
+.pr{color:var(--red);font-weight:700;font-size:15px}
+.deal .pr{display:block;margin-top:4px}
+.add{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px #e6001240;font-size:20px;font-weight:500;line-height:1}
+.add.n{font-size:14px;font-weight:700}
+
+/* menu cards */
+.cat{scroll-margin-top:12px}
+.cat h3{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:#fff;border-radius:20px;padding:8px 8px 12px;box-shadow:var(--sh);display:flex;flex-direction:column;text-align:left;position:relative;width:100%}
+.card .im{background:linear-gradient(160deg,var(--yel2),var(--pink2) 70%);border-radius:15px;aspect-ratio:1.15;display:grid;place-items:center;padding:8px}
+.card .im img{width:100%;height:100%;object-fit:contain}
+.card b{font-family:'Playfair Display',Georgia,serif;font-size:15.5px;font-weight:700;line-height:1.2;margin:10px 4px 2px}
+.card small{color:var(--mute);font-size:12px;line-height:1.3;margin:0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .ft{display:flex;align-items:center;justify-content:space-between;margin:auto 4px 0;padding-top:10px}
+.card .ft small{display:inline;margin:0;font-size:11.5px}
+.bdg{position:absolute;left:14px;top:14px;background:var(--yel);color:var(--brown);font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;box-shadow:var(--sh)}
+.none{color:var(--mute);text-align:center;padding:30px 0}
+
+/* info */
+.info{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.box{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px}
+.box h3{font-family:'Playfair Display',Georgia,serif;font-size:18px;margin-bottom:8px}
+.ln{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.box h3+.ln{border-top:0}
+.ln svg{color:var(--red)}
+.ln span{margin-left:auto;color:var(--red);font-weight:600;font-size:13px}
+.hr{display:flex;justify-content:space-between;padding:6px 0;font-size:14.5px}
+.hr.today{color:var(--brown);font-weight:600;background:var(--yel2);border-radius:10px;padding:6px 10px;margin:0 -10px}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:30px 0 calc(120px + env(safe-area-inset-bottom,0px))}
+.foot b{display:block;font-family:'Playfair Display',Georgia,serif;color:var(--ink);font-size:17px;margin-bottom:2px}
+
+/* bottom nav */
+.nav{position:fixed;left:50%;translate:-50% 0;bottom:0;z-index:30;width:min(560px,100%);background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -6px 24px #e6001214;display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:end;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){.nav{bottom:14px;border-radius:26px}}
+.nav a,.nav>button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--mute);padding:6px 0;min-height:48px;justify-content:flex-end}
+.nav a.on{color:var(--red)}
+.nav svg{width:22px;height:22px}
+.nav .fab{color:#fff}.fab{position:relative;justify-self:center;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;margin-top:-34px;box-shadow:0 10px 22px #e6001255,0 0 0 6px #fff}
+.fab svg{width:26px;height:26px}
+.fab em{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;border-radius:99px;background:var(--yel);color:var(--brown);font-style:normal;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 5px}
+.fab em:empty{display:none}
+.fab.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.15)}}
+
+/* sheets */
+dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;max-height:94vh;border-radius:28px 28px 0 0;margin:auto auto 0;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:sheet .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes sheet{from{transform:translateY(35%);opacity:.4}}
+@media(min-width:700px){dialog{border-radius:28px;margin:auto}}
+dialog::backdrop{background:#1d141699}
+.sheet{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h2{font-family:'Playfair Display',Georgia,serif;font-size:24px}
+.x{width:40px;height:40px;border-radius:50%;background:var(--pink2);display:grid;place-items:center;font-size:22px;line-height:1}
+.big{background:linear-gradient(180deg,var(--pink),var(--pink2));border-radius:22px;height:min(240px,32vh);display:grid;place-items:center;padding:16px;position:relative}
+.big img{width:100%;height:100%;object-fit:contain;min-height:0;filter:drop-shadow(0 14px 16px #0002)}
+.big .x{position:absolute;right:12px;top:12px;background:#fff}
+#iName{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700}
+#iDesc{color:var(--mute);font-size:14.5px}
+.opts{display:grid;gap:8px}.opts[hidden]{display:none}
+.opts label{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);font-weight:500;cursor:pointer}
+.opts label span{margin-left:auto;font-weight:700;color:var(--red)}
+.opts input{accent-color:var(--red);width:20px;height:20px;margin:0}
+.opts label:has(input:checked){border-color:var(--red);background:var(--pink2)}
+.buy{display:flex;gap:10px;align-items:center}
+.step{display:flex;align-items:center;gap:2px;background:var(--pink2);border-radius:999px;padding:4px}
+.step button{width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:600}
+.step button:last-child{background:var(--red);color:#fff}
+.step b{min-width:26px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 18px;border-radius:999px;font-weight:600;font-size:16px;flex:1;white-space:nowrap}
+.btn.p{background:var(--red);color:#fff;box-shadow:0 8px 18px #e6001240}
+.btn.wa{background:#1fae54;color:#fff}
+.btn.g{background:var(--pink2)}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:56px;height:56px;object-fit:contain;background:var(--pink2);border-radius:14px;padding:5px}
+.line b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:15.5px}
+.line small{color:var(--red);font-weight:600;font-size:13.5px}
+.line .step button{width:32px;height:32px;font-size:17px}
+.mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--pink2);padding:4px;border-radius:999px}
+.mode label{position:relative;text-align:center;padding:10px 4px;border-radius:999px;font-weight:500;font-size:14px;cursor:pointer}
+.mode input{position:absolute;opacity:0}
+.mode label:has(input:checked){background:var(--red);color:#fff}
+.mode label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.f{display:grid;gap:10px}
+.f label{display:grid;gap:5px;font-size:13.5px;font-weight:500}
+.f input,.f textarea{font-size:16px;padding:13px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff}
+.f input:focus,.f textarea:focus{border-color:var(--red);outline:0}
+.sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:17px}
+.sum b{font-size:24px;color:var(--red)}
+.note{font-size:13.5px;color:var(--mute)}
+.err{color:var(--red);font-weight:500;font-size:14.5px}.err:empty{display:none}
+.alt{display:flex;gap:10px}
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(104px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:500;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+ <symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+</svg>
+
+<div class="wrap" id="kreu">
+  <header class="hd">
+    <img src="img/Logo.webp" alt="Jummy">
+    <div><b>Jummy · Shakovicë</b><span class="st" id="st"><i></i>Hapur tani</span></div>
+    <a class="rb" href="tel:+38343809217" aria-label="Thirr 043 809 217"><svg><use href="#i-phone"/></svg></a>
+  </header>
+
+  <h1>Një kafshatë.<span>E kupton.</span></h1>
+  <p class="sub">Burgera, pica e grill në Shakovicë. Dërgesë, merr vetë ose ulu te ne.</p>
+
+  <div class="srch">
+    <label><svg><use href="#i-search"/></svg><span style="position:absolute;left:-9999px">Kërko në meny</span><input id="q" type="search" placeholder="Kërko në meny" autocomplete="off"></label>
+    <a class="rb" href="#info" aria-label="Adresa dhe orari"><svg><use href="#i-pin"/></svg></a>
+  </div>
+
+  <nav class="chips" id="chips" aria-label="Kategoritë"></nav>
+
+  <section id="ofertat">
+    <div class="rail" id="rail"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section id="superofertat">
+    <div class="sh"><h2>Superofertat</h2></div>
+    <div class="posters" id="posters"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Zgjedhje e shpejtë</h2></div>
+    <div class="circles" id="circles"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Oferta tjera</h2></div>
+    <div class="deals" id="deals"></div>
+  </section>
+
+  <section id="menyja">
+    <div class="sh" style="margin-bottom:0"><h2>Menyja</h2></div>
+    <div id="cats"></div>
+  </section>
+
+  <section id="info">
+    <div class="sh"><h2>Na gjen</h2></div>
+    <div class="info">
+      <div class="box">
+        <h3>Kontakt</h3>
+        <a class="ln" href="https://maps.app.goo.gl/ukm2chu2aufktPyK7"><svg><use href="#i-pin"/></svg>Shakovicë, Podujevë<span>Harta</span></a>
+        <a class="ln" href="tel:+38343809217"><svg><use href="#i-phone"/></svg>043 809 217<span>Thirr</span></a>
+        <a class="ln" href="https://www.instagram.com/yummygrill_drink"><svg><use href="#i-ig"/></svg>Instagram<span>Hape</span></a>
+        <a class="ln" href="https://www.facebook.com/p/Yummy-GrillDrink-61559257689611/"><svg><use href="#i-fb"/></svg>Facebook<span>Hape</span></a>
+      </div>
+      <div class="box"><h3>Orari</h3><div id="hrs"></div></div>
+      <div class="box">
+        <h3>Dërgesa</h3>
+        <div class="hr"><span>Deri në 450 m</span><b>€0.50</b></div>
+        <div class="hr"><span>Deri në 600 m</span><b>€1.00</b></div>
+        <p class="note" style="margin-top:8px">Porosia konfirmohet kur të përgjigjemi në WhatsApp ose në telefon.</p>
+      </div>
+    </div>
+  </section>
+  <p class="foot"><b>Një kafshatë. E kupton.</b>© 2026 Jummy · Shakovicë, Podujevë</p>
+</div>
+
+<nav class="nav" aria-label="Navigimi">
+  <a href="#kreu" class="on"><svg><use href="#i-home"/></svg>Kreu</a>
+  <a href="#menyja"><svg><use href="#i-menu"/></svg>Menyja</a>
+  <button type="button" class="fab" id="fab" aria-label="Shiko porosinë"><svg><use href="#i-bag"/></svg><em id="fabN"></em></button>
+  <a href="#ofertat"><svg><use href="#i-tag"/></svg>Ofertat</a>
+  <a href="#info"><svg><use href="#i-pin"/></svg>Na gjen</a>
+</nav>
+
+<dialog id="item" aria-labelledby="iName">
+  <div class="sheet">
+    <div class="big"><img id="iImg" alt="" src="img/Logo.webp"><button type="button" class="x" data-close aria-label="Mbyll">×</button></div>
+    <div><h2 id="iName"></h2><p id="iDesc"></p></div>
+    <div class="opts" id="iOpts" role="radiogroup" aria-label="Madhësia"></div>
+    <div class="buy">
+      <div class="step"><button type="button" id="iDec" aria-label="Një më pak">−</button><b id="iQ">1</b><button type="button" id="iInc" aria-label="Një më shumë">+</button></div>
+      <button type="button" class="btn p" id="iAdd">Shto · €0.00</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="cart" aria-label="Porosia jote">
+  <form class="sheet" id="form" novalidate>
+    <div class="top"><h2>Porosia jote</h2><button type="button" class="x" data-close aria-label="Mbyll">×</button></div>
+    <div id="lines"></div>
+    <div class="mode" role="radiogroup" aria-label="Si e do porosinë">
+      <label><input type="radio" name="mode" value="Dërgesë" checked>Dërgesë</label>
+      <label><input type="radio" name="mode" value="Merr vetë">Merr vetë</label>
+      <label><input type="radio" name="mode" value="Ulu te ne">Ulu te ne</label>
+    </div>
+    <div class="f">
+      <label>Emri<input id="name" autocomplete="name" maxlength="70"></label>
+      <label>Telefoni<input id="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="04x xxx xxx"></label>
+      <label id="adrL">Adresa<input id="adr" autocomplete="street-address" maxlength="180" placeholder="Rruga, shtëpia, pika e afërt"></label>
+      <label>Shënim për kuzhinën<textarea id="note" rows="2" maxlength="300" placeholder="p.sh. pa qepë"></textarea></label>
+    </div>
+    <div class="sum"><span>Totali</span><b id="total">€0.00</b></div>
+    <p class="note" id="fee">Plus dërgesa €0.50–€1.00 sipas largësisë.</p>
+    <p class="err" id="err" role="alert"></p>
+    <a class="btn wa" id="send" href="#">Dërgo porosinë në WhatsApp</a>
+    <div class="alt">
+      <a class="btn g" href="tel:+38343809217">Thirr</a>
+      <button class="btn g" type="button" id="copy">Kopjo porosinë</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const S=(...a)=>a.map(x=>({k:x[0],p:x[1]}));
+const OFFERS=[
+ {id:'o10',n:'Combo Double Burger',d:'Double Burger, pomfrit dhe Coca-Cola',p:5.30,i:'of-double',poster:1,nw:1},
+ {id:'o6',n:'Family Box',d:'2 Classic Burger, 2 pica, 2 pomfrit, 2 Cola dhe 2 salca',p:11.95,i:'of-family-box',poster:1},
+ {id:'o11',n:'Combo Pica Familjare',d:'Pica familjare dhe Coca-Cola falas',p:15.95,i:'of-pica-familjare',poster:1,nw:1},
+ {id:'o1',n:'Combo Classic Burger',d:'Classic Burger, pomfrit dhe Coca-Cola',p:3.90,i:'of-classic',poster:1},
+ {id:'o3',n:'Combo Cheese Burger',d:'Cheese Burger, pomfrit dhe Coca-Cola',p:4.50,i:'of-cheese',poster:1},
+ {id:'o9',n:'Combo Tortilla Petë',d:'Tortilla në petë, pomfrit dhe Coca-Cola',p:4.50,i:'of-tortilla',poster:1,nw:1},
+ {id:'o2',n:'Menu Chicken Burger',d:'Chicken Burger, pomfrit dhe pije',p:3.90,i:'ChickenBurgerMenu'},
+ {id:'o5',n:'Menu Sendviç',d:'Sendviç, pomfrit dhe pije',p:4.50,i:'SandwichMenu'},
+ {id:'o7',n:'Cola + Pomfrit',d:'Kur të lypet diçka e vogël',p:1.90,i:'Pomfrit'},
+ {id:'o8',n:'Oferta e mëngjesit',d:'Espresso dhe pije boronice',p:0.90,i:'OfertaMengjesit'}];
+const BANNERS=[
+ {id:'o10',tg:'SUPEROFERTË E RE',h:'Combo Double',t:'Double Burger, pomfrit dhe Coca-Cola',p:'€5.30',i:'DoubleBurger'},
+ {id:'b1',tg:'MË I SHITURI',h:'Jummy Burger',t:'Burgeri i shtëpisë me salcë Jummy',p:'€2.70',i:'JummyBurger'},
+ {id:'o6',tg:'PËR KREJT FAMILJEN',h:'Family Box',t:'2 burger, 2 pica, 2 pomfrit, 2 Cola, 2 salca',p:'€11.95',i:'FamilyCombo'}];
+const QUICK=['b1','p2','g3','f1','c1','d1','j1'];
+const CATS=[
+ ['Burgera','JummyBurger',[
+  {id:'b1',n:'Jummy Burger',d:'Burger i shtëpisë me mish, sallatë dhe salcë Jummy.',p:2.70,i:'JummyBurger',b:'Më i shituri'},
+  {id:'b2',n:'Cheese Burger',d:'Burger klasik me djathë të shkrirë.',p:2.50,i:'CheeseBurger'},
+  {id:'b3',n:'Classic Burger',d:'Burger i thjeshtë me sallatë dhe salcë.',p:2.00,i:'ClassicBurger'},
+  {id:'b5',n:'Chicken Burger',d:'Burger pule me sallatë të freskët.',p:2.00,i:'ChickenBurger'},
+  {id:'b6',n:'Double Burger',d:'Burger i dyfishtë për oreks më të madh.',p:3.50,i:'DoubleBurger'},
+  {id:'b4',n:'Crispy Burger',d:'Burger me fileto krokante dhe salcë të butë.',p:3.00,i:'CrispyBurger'}]],
+ ['Pica','Peperoni',[
+  {id:'p1',n:'Pica Përshutë',d:'Përshutë, djathë dhe salcë domatesh.',s:S(['20 cm',2.50],['30 cm',4.50],['36 cm',7.00],['60 cm',14.99]),i:'Pershut'},
+  {id:'p2',n:'Pica Peperoni',d:'Peperoni, mozzarella dhe origano.',s:S(['20 cm',2.50],['30 cm',4.50],['36 cm',7.00],['60 cm',14.99]),i:'Peperoni',b:'Pikante'},
+  {id:'p3',n:'Pica e Shpisë',d:'Pica e shtëpisë me përbërës të zgjedhur.',s:S(['20 cm',2.70],['30 cm',4.80],['36 cm',7.00],['60 cm',14.99]),i:'Shpis'},
+  {id:'p4',n:'Pica BBQ',d:'Salcë BBQ dhe mozzarella.',s:S(['30 cm',5.00],['36 cm',7.50],['60 cm',14.99]),i:'BBQ'},
+  {id:'p5',n:'Pica Tuna',d:'Ton, qepë dhe mozzarella.',s:S(['20 cm',2.70],['30 cm',4.80],['36 cm',7.00],['60 cm',15.99]),i:'Shpis'}]],
+ ['Grill','Qofte',[
+  {id:'g1',n:'Fileto pule',d:'Fileto pule e pjekur, e butë dhe e ngrohtë.',p:4.50,i:'FilePule'},
+  {id:'g2',n:'Kombinim grill',d:'Pjatë grill me kombinim shijesh.',p:4.50,i:'KombinimSkare'},
+  {id:'g3',n:'Qofte',d:'Qofte të pjekura, zgjidh sa copë i do.',s:S(['5 copë',3.00],['7 copë',4.00],['10 copë',5.00]),i:'Qofte'},
+  {id:'g4',n:'Pleskavicë e mbushur',d:'Pleskavicë e mbushur për oreks të madh.',p:4.50,i:'PleskaviceMbushur'}]],
+ ['Crispy','ChickenTenders',[
+  {id:'c1',n:'Chicken Tenders',d:'Copëza pule krokante, të skuqura në çast.',s:S(['5 copë',5.49],['10 copë',9.49],['18 copë',15.99]),i:'ChickenTenders'},
+  {id:'c2',n:'Crispy Wrap',d:'Wrap me pulë crispy, sallatë dhe salcë.',p:3.50,i:'CrispyWrap'}]],
+ ['Dyner','DynerPet',[
+  {id:'d1',n:'Dyner në petë',d:'Mish dyneri me sallatë dhe salcë në petë.',p:2.50,i:'DynerPet'},
+  {id:'d2',n:'Dyner në bukë',d:'Mish dyneri në bukë të freskët.',p:3.00,i:'DynerBuke'}]],
+ ['Pomfrit','Pomfrit',[
+  {id:'f1',n:'Pomfrit',d:'I nxehtë dhe krokant.',s:S(['1/2',1.20],['I plotë',2.00]),i:'Pomfrit'}]],
+ ['Sendviç','SandwichMix',[
+  {id:'s1',n:'Sendviç Përshutë',d:'Përshutë dhe djathë.',p:2.30,i:'SandwichPershut'},
+  {id:'s2',n:'Sendviç Peperoni',d:'Peperoni dhe djathë.',p:2.30,i:'SandwichPepperoni'},
+  {id:'s3',n:'Sendviç Tuna',d:'Ton me salcë të lehtë.',p:2.30,i:'SandwichTunat'},
+  {id:'s4',n:'Sendviç Mix',d:'I përzier, me shije shtëpie.',p:2.50,i:'SandwichMix'}]],
+ ['Samun','Samun',[
+  {id:'a1',n:'Samun Përshutë',d:'Samun i ngrohtë me përshutë dhe djathë.',s:S(['Normal',2.50],['I madh',4.50]),i:'Samun'},
+  {id:'a2',n:'Samun Peperoni',d:'Samun i ngrohtë me peperoni.',s:S(['Normal',2.50],['I madh',4.50]),i:'Samun'},
+  {id:'a3',n:'Samun Pule',d:'Samun i ngrohtë me pulë.',s:S(['Normal',2.50],['I madh',4.50]),i:'Samun'},
+  {id:'a4',n:'Samun Mix',d:'Samun me përzierjen e shtëpisë.',s:S(['Normal',2.70],['I madh',4.50]),i:'Samun'}]],
+ ['Sallata','SallateMix',[
+  {id:'l1',n:'Sallatë pule',d:'Sallatë e freskët me pulë.',p:4.00,i:'SallatePule'},
+  {id:'l2',n:'Sallatë mix',d:'Perime të freskëta të përziera.',p:3.00,i:'SallateMix'}]],
+ ['Kafe','Makiato',[
+  {id:'k1',n:'Espresso',d:'E shkurtër dhe e fortë.',p:0.90,i:'Espresso'},
+  {id:'k2',n:'Makiato',d:'Kafe me qumësht.',p:1.00,i:'Makiato'},
+  {id:'k3',n:'Amerikane',d:'Kafe e butë, e gjatë.',p:1.00,i:'Amerikane'},
+  {id:'k4',n:'Çaj rus',d:'Çaj i ngrohtë.',p:0.80,i:'QajRusi'}]],
+ ['Pije','CocaCola',[
+  {id:'j1',n:'Ayran',d:'I ftohtë dhe i freskët.',p:1.00,i:'Ajran'},
+  {id:'j2',n:'Jogurt',d:'I ftohtë.',p:1.00,i:'Jogurt'},
+  {id:'j3',n:'Coca-Cola',d:'Kanaçe e ftohtë.',p:1.00,i:'CocaCola'},
+  {id:'j4',n:'Coca-Cola Zero',d:'Pa sheqer.',p:1.00,i:'CocaColaZero'},
+  {id:'j5',n:'Fanta',d:'Portokall, e ftohtë.',p:1.00,i:'fanta'},
+  {id:'j6',n:'Sprite',d:'Limon, e ftohtë.',p:1.00,i:'Sprite'},
+  {id:'j7',n:'Ujë',d:'Ujë i ftohtë.',p:1.00,i:'Uje'},
+  {id:'j8',n:'Limonadë',d:'Limonadë e freskët.',p:1.00,i:'Lemonad'},
+  {id:'j9',n:'Boronicë',d:'Pije boronice e ftohtë.',p:1.00,i:'Boronic'}]]];
+
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const eur=n=>'€'+n.toFixed(2);
+const slug=t=>t.toLowerCase().normalize('NFD').replace(/[^\w]+/g,'-');
+const ALL={};OFFERS.forEach(o=>ALL[o.id]=o);CATS.forEach(([,,l])=>l.forEach(x=>ALL[x.id]=x));
+const from=x=>x.s?x.s[0].p:x.p;
+let cart=[];try{cart=JSON.parse(localStorage.getItem('jummy-cart3')||'[]').filter(l=>ALL[l.id])}catch(e){}
+const save=()=>{try{localStorage.setItem('jummy-cart3',JSON.stringify(cart))}catch(e){}};
+
+/* open status: 09:00–00:10 every day */
+const days=['E hënë','E martë','E mërkurë','E enjte','E premte','E shtunë','E diel'];
+const now=new Date(),dow=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes();
+const isOpen=mins>=540||mins<10;
+$('#st').classList.toggle('off',!isOpen);
+$('#st').innerHTML='<i></i>'+(isOpen?'Hapur tani · deri 00:10':'Mbyllur · hapemi 09:00');
+$('#hrs').innerHTML=days.map((d,i)=>`<div class="hr${i===dow?' today':''}"><span>${d}${i===dow?' (sot)':''}</span><span>09:00–00:10</span></div>`).join('');
+
+/* render */
+$('#chips').innerHTML=`<button type="button" class="chip all" data-cat="" aria-pressed="true"><svg><use href="#i-grid"/></svg>Të gjitha</button>`+CATS.map(([c,ic])=>`<button type="button" class="chip" data-cat="${slug(c)}" aria-pressed="false">${c}<img src="img/${ic}.webp" alt=""></button>`).join('');
+$('#rail').innerHTML=BANNERS.map(b=>`<button type="button" class="ban" data-open="${b.id}"><div><span class="tg">${b.tg}</span><h2>${b.h} ${b.p}</h2><p>${b.t}</p><span class="go">Porosit tani</span></div><img src="img/${b.i}.webp" alt=""></button>`).join('');
+$('#dots').innerHTML=BANNERS.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('');
+$('#circles').innerHTML=QUICK.map(id=>{const x=ALL[id];return `<button type="button" class="cir" data-open="${id}"><span class="ring"><img src="img/${x.i}.webp" alt=""></span><b>${x.n}</b><small>${x.s?'nga ':''}${eur(from(x))}</small></button>`}).join('');
+$('#posters').innerHTML=OFFERS.filter(o=>o.poster).map(o=>`<button type="button" class="pst" data-open="${o.id}"><img src="img/${o.i}.webp" alt="Posteri i ofertës ${o.n}: ${o.d}, ${eur(o.p)}" loading="lazy"><span class="ft"><span>${o.nw?'<span class="new">E RE</span>':''}<b>${o.n}</b><span class="pr">${eur(o.p)}</span></span><span class="add" data-plus="${o.id}" aria-hidden="true">+</span></span></button>`).join('');
+function renderDeals(){$('#deals').innerHTML=OFFERS.filter(o=>!o.poster).map(o=>`<button type="button" class="deal" data-open="${o.id}"><span class="im"><img src="img/${o.i}.webp" alt="" loading="lazy"></span><span><b>${o.n}</b><small>${o.d}</small><span class="pr">${eur(o.p)}</span></span><span class="add" data-plus="${o.id}" aria-hidden="true">+</span></button>`).join('');paint()}
+$('#cats').innerHTML=CATS.map(([c,,l])=>`<div class="cat" id="${slug(c)}"><h3>${c}</h3><div class="grid">${l.map(x=>`<button type="button" class="card" data-open="${x.id}" data-name="${(x.n+' '+x.d+' '+c).toLowerCase()}"><span class="im"><img src="img/${x.i}.webp" alt="" loading="lazy"></span>${x.b?`<span class="bdg">${x.b}</span>`:''}<b>${x.n}</b><small>${x.d}</small><span class="ft"><span class="pr">${x.s?'<small>nga </small>':''}${eur(from(x))}</span><span class="add" data-plus="${x.id}" aria-hidden="true">+</span></span></button>`).join('')}</div></div>`).join('')+'<p class="none" id="none" hidden>Nuk u gjet asgjë. Provo një fjalë tjetër, p.sh. “burger”.</p>';
+
+/* banner dots */
+const rail=$('#rail');rail.addEventListener('scroll',()=>{const i=Math.round(rail.scrollLeft/rail.children[0].offsetWidth);$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+
+function paint(){
+ const n=cart.reduce((a,l)=>a+l.q,0),t=cart.reduce((a,l)=>a+l.q*l.p,0);
+ $('#fabN').textContent=n||'';$('#total').textContent=eur(t);
+ $$('[data-plus]').forEach(e=>{const q=cart.filter(l=>l.id===e.dataset.plus).reduce((a,l)=>a+l.q,0);e.textContent=q||'+';e.classList.toggle('n',q>0)});
+ $('#lines').innerHTML=cart.length?cart.map((l,i)=>`<div class="line"><img src="img/${ALL[l.id].i}.webp" alt=""><div><b>${ALL[l.id].n}</b><small>${l.s?l.s+' · ':''}${eur(l.p*l.q)}</small></div><div class="step"><button type="button" data-ld="${i}" aria-label="Një më pak">−</button><b>${l.q}</b><button type="button" data-li="${i}" aria-label="Një më shumë">+</button></div></div>`).join(''):'<p class="note">Porosia është bosh. Shto diçka nga menyja.</p>';
+ save();
+}
+function add(id,si,q){
+ const x=ALL[id],k=id+'|'+si;let l=cart.find(l=>l.k===k);
+ if(!l){l={k,id,q:0,p:x.s?x.s[si].p:x.p,s:x.s?x.s[si].k:''};cart.push(l)}
+ l.q+=q;paint();toast(x.n+' u shtua në porosi');
+ const f=$('#fab');f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump');
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1500)}
+
+/* item sheet */
+const dI=$('#item');let cur=null,cq=1;
+const csi=()=>+(document.querySelector('[name=sz]:checked')?.value||0);
+function upd(){$('#iQ').textContent=cq;const x=ALL[cur];$('#iAdd').textContent='Shto · '+eur((x.s?x.s[csi()].p:x.p)*cq)}
+function openItem(id){
+ cur=id;cq=1;const x=ALL[id];
+ $('#iImg').src='img/'+x.i+'.webp';$('.big').classList.toggle('poster',!!x.poster);$('#iName').textContent=x.n;$('#iDesc').textContent=x.d;
+ $('#iOpts').innerHTML=x.s?x.s.map((s,i)=>`<label><input type="radio" name="sz" value="${i}"${i?'':' checked'}>${s.k}<span>${eur(s.p)}</span></label>`).join(''):'';
+ $('#iOpts').hidden=!x.s;upd();dI.showModal();
+}
+$('#iOpts').addEventListener('change',upd);
+$('#iInc').onclick=()=>{cq=Math.min(cq+1,50);upd()};
+$('#iDec').onclick=()=>{cq=Math.max(cq-1,1);upd()};
+$('#iAdd').onclick=()=>{add(cur,csi(),cq);dI.close()};
+
+/* category filter */
+function filter(cat,q){
+ let any=false;
+ $$('.cat').forEach(c=>{let v=0;c.querySelectorAll('.card').forEach(i=>{const m=(!cat||c.id===cat)&&(!q||i.dataset.name.includes(q));i.hidden=!m;if(m)v++});c.hidden=!v;if(v)any=true});
+ $('#none').hidden=any;
+}
+let curCat='';
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cat!==undefined){curCat=b.dataset.cat;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));filter(curCat,$('#q').value.trim().toLowerCase());$('#menyja').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ if(b.dataset.open){
+  const x=ALL[b.dataset.open];
+  if(e.target.closest('[data-plus]')&&!x.s){add(x.id,0,1);return}
+  openItem(x.id)}
+ else if(b.dataset.li){cart[+b.dataset.li].q++;paint()}
+ else if(b.dataset.ld){const l=cart[+b.dataset.ld];l.q--;if(l.q<=0)cart.splice(+b.dataset.ld,1);paint()}
+ else if(b.hasAttribute('data-close'))b.closest('dialog').close();
+});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('#q').addEventListener('input',e=>filter(curCat,e.target.value.trim().toLowerCase()));
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#menyja').scrollIntoView()}});
+
+/* bottom nav highlight */
+const secs=['kreu','menyja','ofertat','info'].map(id=>document.getElementById(id));
+const navA=$$('.nav a');
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* cart */
+const dC=$('#cart');
+$('#fab').onclick=()=>{paint();dC.showModal()};
+const mode=()=>document.querySelector('[name=mode]:checked').value;
+$$('[name=mode]').forEach(r=>r.onchange=()=>{const d=mode()==='Dërgesë';$('#adrL').hidden=!d;$('#fee').hidden=!d});
+try{const p=JSON.parse(localStorage.getItem('jummy-me')||'{}');['name','tel','adr'].forEach(k=>{if(p[k])$('#'+k).value=p[k]})}catch(e){}
+function text(){
+ const t=cart.reduce((a,l)=>a+l.q*l.p,0);
+ const L=['Porosi e re nga faqja – JUMMY','',...cart.map(l=>`${l.q}× ${ALL[l.id].n}${l.s?' ('+l.s+')':''} – ${eur(l.q*l.p)}`),'',`Totali: ${eur(t)}${mode()==='Dërgesë'?' + dërgesa':''}`,`Mënyra: ${mode()}`,`Emri: ${$('#name').value.trim()}`,`Telefoni: ${$('#tel').value.trim()}`];
+ if(mode()==='Dërgesë')L.push(`Adresa: ${$('#adr').value.trim()}`);
+ if($('#note').value.trim())L.push(`Shënim: ${$('#note').value.trim()}`);
+ return L.join('\n')}
+function check(){
+ const m=[];if(!cart.length)m.push('Shto të paktën një artikull.');
+ if(!$('#name').value.trim())m.push('Shkruaj emrin.');
+ if($('#tel').value.replace(/\D/g,'').length<8)m.push('Shkruaj numrin e telefonit.');
+ if(mode()==='Dërgesë'&&!$('#adr').value.trim())m.push('Shkruaj adresën për dërgesë.');
+ $('#err').textContent=m.join(' ');
+ try{localStorage.setItem('jummy-me',JSON.stringify({name:$('#name').value,tel:$('#tel').value,adr:$('#adr').value}))}catch(e){}
+ return !m.length}
+$('#send').addEventListener('click',e=>{if(!check()){e.preventDefault();return}$('#send').href='https://wa.me/38343809217?text='+encodeURIComponent(text())});
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#copy').onclick=async()=>{if(!check())return;try{await navigator.clipboard.writeText(text());toast('Porosia u kopjua')}catch(e){toast('Kopjimi nuk u lejua')}};
+renderDeals();
+}
+</script>
+</body>
+</html>
