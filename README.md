@@ -8,7 +8,7 @@ Puna e bërë për JUMMY (Shakovicë, Podujevë). **Një kafshatë. E kupton.**
 |---|---|
 | `faqja/` | Faqja test e re (stil aplikacioni): meny me 43 produkte, superofertat, porosi në WhatsApp. Hape `faqja/index.html` në shfletues. |
 | `stilet/` | Krahasimi i 3 stileve të para të faqes. |
-| `video/` | Video story e Classic Combo (120fps dhe 60fps për Instagram) dhe skripta `make.py` që e krijon nga `poster.png`. |
+| `video/` | Video story e Classic Combo (120fps dhe 60fps për Instagram) dhe skripta `make.py`. Video e Combo Pica Familjare (`JUMMY_Pica_Familjare_story_60fps.mp4`) krijohet me `python3 video/pica_familjare.py video/pica_assets dalja.mp4 60`. |
 | `teste/` | `qa.js`: testet automatike të faqes (46 kontrolle me Playwright). |
 
 ## Si me e provu faqen
